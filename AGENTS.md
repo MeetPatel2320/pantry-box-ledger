@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Inventory
+- Inventory data is read/written from the browser Supabase client (src/lib/inventory.ts) with open anon RLS — no sign-in exists yet; tighten policies when auth is added.
+- Item photos live in the private `inventory-images` bucket; `image_url` stores the object path and lists resolve signed URLs (workspace blocks public buckets).
+- Active tab lives in the URL (`/inventory?tab=boxes|food`).
