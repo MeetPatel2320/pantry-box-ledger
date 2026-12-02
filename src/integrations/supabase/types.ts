@@ -25,6 +25,7 @@ export type Database = {
           quantity: number
           unit: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
