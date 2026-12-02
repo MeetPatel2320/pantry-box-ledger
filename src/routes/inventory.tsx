@@ -25,6 +25,7 @@ import {
   CATEGORIES,
   UNITS,
   deleteItem,
+  filterInventoryItems,
   inventoryQuery,
   saveItem,
   uploadImage,
@@ -89,7 +90,7 @@ function InventoryPage() {
           <div className="relative w-full max-w-xs">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder={`Search ${label}...`}
+              placeholder="Search name, description, or Sr. No."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-8"
@@ -138,15 +139,14 @@ function ItemsTable({
     onError: (e) => toast.error(e.message),
   });
 
-  const q = search.trim().toLowerCase();
-  const rows = data
-    .map((item, i) => ({ item, sr: i + 1 }))
-    .filter(({ item }) => !q || item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q));
+  const rows = filterInventoryItems(data, search);
 
   return (
     <div className="overflow-hidden rounded-lg border bg-card">
       <div className="border-b bg-muted px-4 py-2 text-xs text-muted-foreground">
-        {data.length} item{data.length === 1 ? "" : "s"}
+        {search.trim()
+          ? `${rows.length} matching item${rows.length === 1 ? "" : "s"} of ${data.length}`
+          : `${data.length} item${data.length === 1 ? "" : "s"}`}
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">

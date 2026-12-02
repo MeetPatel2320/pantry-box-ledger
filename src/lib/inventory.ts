@@ -28,6 +28,20 @@ export type ItemInput = {
   image_path: string | null;
 };
 
+export function filterInventoryItems(items: InventoryItem[], search: string) {
+  const query = search.trim().toLowerCase();
+  const serialNumber = /^\d+$/.test(query) ? Number(query) : null;
+
+  return items
+    .map((item, index) => ({ item, sr: index + 1 }))
+    .filter(({ item, sr }) => {
+      if (!query) return true;
+      if (serialNumber !== null) return sr === serialNumber;
+
+      return item.name.toLowerCase().includes(query) || item.description.toLowerCase().includes(query);
+    });
+}
+
 const BUCKET = "inventory-images";
 
 export const inventoryQuery = (category: Category) =>
